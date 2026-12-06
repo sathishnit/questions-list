@@ -13,7 +13,7 @@ A clean Markdown collection of Mathematics questionnaire chapters (Chapters 1–
 ## Run the Local Web App
 
 ```bash
-python3 app/server.py --port 8765
+python3 app/server.py --host 0.0.0.0 --port 8765
 ```
 
-Then open http://127.0.0.1:8765 in your browser. Use **Print Chapter** in the top toolbar to print directly from the browser (sidebar and controls are automatically hidden in print layout), or **Hide Answers** to print blank practice sheets.
+Then open http://127.0.0.1:8765 on this machine or `http://<your-wifi-ip>:8765` (for example `http://192.168.43.157:8765`) from another device on the same Wi-Fi network. Use **Print Chapter** in the top toolbar to print directly from the browser (sidebar and controls are automatically hidden in print layout), or **Hide Answers** to print blank practice sheets.

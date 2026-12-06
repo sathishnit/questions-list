@@ -107,14 +107,38 @@ class ChapterRequestHandler(BaseHTTPRequestHandler):
         self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
+def _get_lan_ip() -> str | None:
+    """Best-effort detection of the active LAN/Wi-Fi IPv4 address without sending packets."""
+    import socket
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        sock.connect(("192.0.2.1", 80))
+        return sock.getsockname()[0]
+    except OSError:
+        return None
+    finally:
+        sock.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Serve chapter-wise Markdown question files locally.")
-    parser.add_argument("--host", default="127.0.0.1", help="Host interface to bind (default: 127.0.0.1)")
+    parser.add_argument("--host", default="0.0.0.0", help="Host interface to bind (default: 0.0.0.0)")
     parser.add_argument("--port", type=int, default=8765, help="Port to listen on (default: 8765)")
     args = parser.parse_args()
 
-    server = ThreadingHTTPServer((args.host, args.port), ChapterRequestHandler)
-    print(f"Serving Questions List viewer at http://{args.host}:{args.port}", flush=True)
+    server = ReusableThreadingHTTPServer((args.host, args.port), ChapterRequestHandler)
+    if args.host == "0.0.0.0":
+        print(f"Serving Questions List viewer at http://127.0.0.1:{args.port}", flush=True)
+        lan_ip = _get_lan_ip()
+        if lan_ip and lan_ip != "127.0.0.1":
+            print(f"Network (Wi-Fi/LAN) URL: http://{lan_ip}:{args.port}", flush=True)
+    else:
+        print(f"Serving Questions List viewer at http://{args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
