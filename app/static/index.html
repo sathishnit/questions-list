@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics — Chapter-Wise Questions</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --section-bg: #f1f5f9;
+      --ans-bg: #f0fdf4;
+      --ans-border: #bbf7d0;
+      --ans-text: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside.sidebar {
+      width: 290px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .chapter-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chapter-btn:hover {
+      background: var(--section-bg);
+    }
+
+    .chapter-btn.active {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .chapter-btn .ch-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .chapter-btn .ch-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chapter-btn.active .ch-meta {
+      color: #3b82f6;
+    }
+
+    main.workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .toolbar-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--section-bg);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--section-bg);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    article.paper {
+      width: 100%;
+      max-width: 860px;
+      margin: 24px auto 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 38px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    article.paper h1 {
+      margin: 0 0 18px;
+      font-size: 24px;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    article.paper h2 {
+      margin: 26px 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--section-bg);
+      border-left: 4px solid #334155;
+      padding: 6px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    article.paper ol {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    article.paper ol > li {
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    article.paper ul.sublist {
+      list-style: none;
+      padding-left: 16px;
+      margin: 6px 0 4px;
+    }
+
+    article.paper ul.sublist li {
+      margin-bottom: 4px;
+    }
+
+    .ans-line {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 10px;
+      background: var(--ans-bg);
+      border: 1px solid var(--ans-border);
+      color: var(--ans-text);
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    body.hide-answers .ans-line {
+      display: none;
+    }
+
+    .diagram-wrap {
+      margin: 10px 0 6px;
+    }
+
+    .diagram-wrap img {
+      max-width: 280px;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      background: #ffffff;
+    }
+
+    .hidden-by-filter {
+      display: none !important;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      padding: 24px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      article.paper {
+        margin: 12px;
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 15mm;
+      }
+      body {
+        background: #ffffff;
+        display: block;
+      }
+      aside.sidebar,
+      header.toolbar {
+        display: none !important;
+      }
+      article.paper {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+      article.paper h2,
+      article.paper ol > li,
+      .diagram-wrap {
+        break-inside: avoid;
+      }
+      article.paper h2 {
+        break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Mathematics Questions</h1>
+      <p>Chapters 1–8 • Markdown Viewer</p>
+    </div>
+    <ul id="chapter-list" class="chapter-list"></ul>
+  </aside>
+
+  <main class="workspace">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <span id="current-file" class="toolbar-file">Loading…</span>
+      </div>
+      <div class="toolbar-actions">
+        <input id="search-box" class="search-input" type="search" placeholder="Filter questions in chapter…" />
+        <button id="toggle-ans-btn" class="btn" type="button">Hide Answers</button>
+        <button id="prev-btn" class="btn" type="button">← Prev</button>
+        <button id="next-btn" class="btn" type="button">Next →</button>
+        <button id="print-btn" class="btn btn-primary" type="button">Print Chapter</button>
+      </div>
+    </header>
+
+    <article id="paper" class="paper">
+      <p class="empty-state">Loading chapters…</p>
+    </article>
+  </main>
+
+  <script>
+    const state = {
+      chapters: [],
+      activeIndex: 0,
+      hideAnswers: false,
+    };
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderLatexFallback(tex) {
+      return escapeHtml(tex)
+        .replace(/\\text\{([^}]*)\}/g, "$1")
+        .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)")
+        .replace(/\\sqrt\{([^}]*)\}/g, "√($1)")
+        .replace(/\\alpha/g, "α")
+        .replace(/\\beta/g, "β")
+        .replace(/\\gamma/g, "γ")
+        .replace(/\\phi/g, "ϕ")
+        .replace(/\\triangle/g, "△")
+        .replace(/\\Delta/g, "Δ")
+        .replace(/\\angle/g, "∠")
+        .replace(/\\parallel/g, "∥")
+        .replace(/\\neq/g, "≠")
+        .replace(/\\le/g, "≤")
+        .replace(/\\ge/g, "≥")
+        .replace(/\\pm/g, "±")
+        .replace(/\\times/g, "×")
+        .replace(/\\cup/g, "∪")
+        .replace(/\\cap/g, "∩")
+        .replace(/\\subseteq/g, "⊆")
+        .replace(/\\subset/g, "⊂")
+        .replace(/\\in/g, "∈")
+        .replace(/\\dots/g, "…")
+        .replace(/\\circ/g, "°")
+        .replace(/\\log/g, "log")
+        .replace(/\\left|\\right/g, "");
+    }
+
+    function renderMathExpr(tex, displayMode) {
+      if (window.katex) {
+        try {
+          return window.katex.renderToString(tex, {
+            displayMode,
+            throwOnError: false,
+            strict: false,
+          });
+        } catch (err) {
+          return renderLatexFallback(tex);
+        }
+      }
+      return renderLatexFallback(tex);
+    }
+
+    function renderInline(text) {
+      const tokens = [];
+      const stash = (html) => {
+        const idx = tokens.length;
+        tokens.push(html);
+        return `\u0000TOK${idx}\u0000`;
+      };
+
+      // Images: rewrite ../diagrams/<file> -> /diagrams/<file>
+      text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, rawSrc) => {
+        let src = rawSrc.trim();
+        if (src.startsWith("../diagrams/")) {
+          src = "/diagrams/" + src.slice("../diagrams/".length);
+        }
+        return stash(
+          `<div class="diagram-wrap"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" /></div>`
+        );
+      });
+
+      // Block math $$...$$
+      text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => stash(renderMathExpr(tex.trim(), true)));
+
+      // Inline math $...$
+      text = text.replace(/\$([^$\n]+?)\$/g, (_, tex) => stash(renderMathExpr(tex.trim(), false)));
+
+      // Inline code `...`
+      text = text.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+
+      let out = escapeHtml(text);
+      out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/(^|[^\w*])\*([^\s*](?:.*?[^\s*])?)\*(?=[^\w*]|$)/g, "$1<em>$2</em>");
+      out = out.replace(/(^|[^\w_])_([^\s_](?:.*?[^\s_])?)_(?=[^\w_]|$)/g, "$1<em>$2</em>");
+
+      tokens.forEach((frag, idx) => {
+        out = out.replace(`\u0000TOK${idx}\u0000`, frag);
+      });
+      return out;
+    }
+
+    function formatLine(line) {
+      const trimmed = line.trim();
+      const html = renderInline(trimmed);
+      if (trimmed.startsWith("**Ans.**")) {
+        return `<div class="ans-line">${html}</div>`;
+      }
+      return html;
+    }
+
+    function markdownToHtml(md) {
+      const lines = md.split(/\r?\n/);
+      const out = [];
+      let i = 0;
+      const n = lines.length;
+
+      while (i < n) {
+        const raw = lines[i];
+        const s = raw.trim();
+        if (!s) {
+          i++;
+          continue;
+        }
+
+        if (s.startsWith("# ")) {
+          out.push(`<h1>${renderInline(s.slice(2).trim())}</h1>`);
+          i++;
+          continue;
+        }
+        if (s.startsWith("## ")) {
+          out.push(`<h2>${renderInline(s.slice(3).trim())}</h2>`);
+          i++;
+          continue;
+        }
+        if (s.startsWith("### ")) {
+          out.push(`<h3>${renderInline(s.slice(4).trim())}</h3>`);
+          i++;
+          continue;
+        }
+
+        const mOrd = s.match(/^(\d+)\.\s+(.*)$/);
+        if (mOrd) {
+          out.push(`<ol start="${mOrd[1]}">`);
+          while (i < n) {
+            const cur = lines[i].trim();
+            const mItem = cur.match(/^(\d+)\.\s+(.*)$/);
+            if (!mItem) break;
+
+            const parts = [formatLine(mItem[2])];
+            let subItems = [];
+            i++;
+
+            while (i < n) {
+              const nxtRaw = lines[i];
+              const nxt = nxtRaw.trim();
+              if (!nxt) {
+                let j = i + 1;
+                while (j < n && !lines[j].trim()) j++;
+                if (j < n && (lines[j].startsWith("   ") || lines[j].startsWith("\t"))) {
+                  i++;
+                  continue;
+                }
+                break;
+              }
+              if (/^\d+\.\s+/.test(nxt) || nxt.startsWith("#")) break;
+              if (/^\s*-\s+/.test(nxtRaw)) {
+                subItems.push(`<li>${formatLine(nxtRaw.replace(/^\s*-\s+/, ""))}</li>`);
+                i++;
+                continue;
+              }
+              if (nxtRaw.startsWith("   ") || nxtRaw.startsWith("\t")) {
+                if (subItems.length) {
+                  parts.push(`<ul class="sublist">${subItems.join("")}</ul>`);
+                  subItems = [];
+                }
+                parts.push(`<div>${formatLine(nxt)}</div>`);
+                i++;
+                continue;
+              }
+              break;
+            }
+            if (subItems.length) {
+              parts.push(`<ul class="sublist">${subItems.join("")}</ul>`);
+            }
+            out.push(`<li class="q-item">${parts.join("")}</li>`);
+          }
+          out.push("</ol>");
+          continue;
+        }
+
+        if (/^[-*]\s+/.test(s)) {
+          out.push("<ul>");
+          while (i < n && /^[-*]\s+/.test(lines[i].trim())) {
+            out.push(`<li>${formatLine(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`);
+            i++;
+          }
+          out.push("</ul>");
+          continue;
+        }
+
+        const para = [s];
+        i++;
+        while (
+          i < n &&
+          lines[i].trim() &&
+          !lines[i].trim().startsWith("#") &&
+          !/^(\d+\.|[-*])\s+/.test(lines[i].trim())
+        ) {
+          para.push(lines[i].trim());
+          i++;
+        }
+        out.push(`<p>${renderInline(para.join(" "))}</p>`);
+      }
+
+      return out.join("\n");
+    }
+
+    function applyFilter() {
+      const query = document.getElementById("search-box").value.trim().toLowerCase();
+      document.querySelectorAll("#paper .q-item").forEach((li) => {
+        const matches = !query || li.textContent.toLowerCase().includes(query);
+        li.classList.toggle("hidden-by-filter", !matches);
+      });
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("chapter-list");
+      list.innerHTML = "";
+      state.chapters.forEach((ch, idx) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-btn" + (idx === state.activeIndex ? " active" : "");
+        btn.innerHTML = `
+          <span class="ch-title">${escapeHtml(ch.title)}</span>
+          <span class="ch-meta">${ch.question_count} questions</span>
+        `;
+        btn.addEventListener("click", () => loadChapter(idx));
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    async function loadChapter(idx) {
+      if (idx < 0 || idx >= state.chapters.length) return;
+      state.activeIndex = idx;
+      const ch = state.chapters[idx];
+      location.hash = ch.slug;
+      renderSidebar();
+
+      document.getElementById("current-file").textContent = `chapters/${ch.filename}`;
+      document.getElementById("prev-btn").disabled = idx === 0;
+      document.getElementById("next-btn").disabled = idx === state.chapters.length - 1;
+
+      const res = await fetch(`/api/chapters/${encodeURIComponent(ch.slug)}`);
+      const data = await res.json();
+      document.getElementById("paper").innerHTML = markdownToHtml(data.markdown);
+      document.title = `${data.title} — Questions List`;
+      applyFilter();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    async function init() {
+      const res = await fetch("/api/chapters");
+      const data = await res.json();
+      state.chapters = data.chapters || [];
+
+      const hashSlug = location.hash.replace(/^#/, "");
+      const initialIdx = Math.max(
+        0,
+        state.chapters.findIndex((c) => c.slug === hashSlug)
+      );
+
+      document.getElementById("search-box").addEventListener("input", applyFilter);
+      document.getElementById("toggle-ans-btn").addEventListener("click", (e) => {
+        state.hideAnswers = !state.hideAnswers;
+        document.body.classList.toggle("hide-answers", state.hideAnswers);
+        e.currentTarget.textContent = state.hideAnswers ? "Show Answers" : "Hide Answers";
+      });
+      document.getElementById("prev-btn").addEventListener("click", () => loadChapter(state.activeIndex - 1));
+      document.getElementById("next-btn").addEventListener("click", () => loadChapter(state.activeIndex + 1));
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      if (state.chapters.length) {
+        await loadChapter(initialIdx);
+      } else {
+        document.getElementById("paper").innerHTML = '<p class="empty-state">No chapter files found.</p>';
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Wait briefly if deferred KaTeX script is still finishing load
+      const start = () => init();
+      if (document.readyState === "complete") {
+        start();
+      } else {
+        window.addEventListener("load", start, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
