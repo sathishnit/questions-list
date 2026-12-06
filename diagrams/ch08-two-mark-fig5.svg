@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="260" height="215" fill="#ffffff"/>
+  <!-- Triangle ABC: A(82,26), B(35,172), C(225,148) -->
+  <polygon points="82,26 35,172 225,148" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- D on AC, E on BC -->
+  <!-- D = (146, 81), E = (122, 161) -->
+  <line x1="146" y1="81" x2="122" y2="161" stroke="#111111" stroke-width="1.4"/>
+  <!-- Labels -->
+  <text x="82" y="19" text-anchor="middle" font-weight="bold">A</text>
+  <text x="25" y="178" text-anchor="middle" font-weight="bold">B</text>
+  <text x="235" y="152" font-weight="bold">C</text>
+  <text x="154" y="79" font-weight="bold">D</text>
+  <text x="122" y="177" text-anchor="middle" font-weight="bold">E</text>
+  <text x="130" y="205" text-anchor="middle" font-size="13" font-weight="bold">Figure 5</text>
+</svg>

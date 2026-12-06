@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="260" height="215" fill="#ffffff"/>
+  <!-- P=(54,46), R=(226,76), S=(216,162), Q=(34,124) -->
+  <!-- Outer edges: PQ, PR, RS, QS -->
+  <polygon points="54,46 226,76 216,162 34,124" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- Diagonals QR and PS intersecting at O -->
+  <!-- QR: (34,124) -> (226,76)
+       PS: (54,46) -> (216,162)
+       Intersection O = (130.7, 100.8) -->
+  <line x1="34" y1="124" x2="226" y2="76" stroke="#111111" stroke-width="1.4"/>
+  <line x1="54" y1="46" x2="216" y2="162" stroke="#111111" stroke-width="1.4"/>
+  <!-- Labels -->
+  <text x="50" y="38" text-anchor="middle" font-weight="bold">P</text>
+  <text x="23" y="128" text-anchor="middle" font-weight="bold">Q</text>
+  <text x="236" y="79" font-weight="bold">R</text>
+  <text x="224" y="170" font-weight="bold">S</text>
+  <text x="131" y="92" text-anchor="middle" font-weight="bold">O</text>
+  <text x="130" y="203" text-anchor="middle" font-size="13" font-weight="bold">Figure 6</text>
+</svg>

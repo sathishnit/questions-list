@@ -1,0 +1,4 @@
+.DS_Store
+pdfs/
+__pycache__/
+*.pyc

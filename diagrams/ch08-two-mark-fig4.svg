@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="260" height="215" fill="#ffffff"/>
+  <!-- Triangle ABC -->
+  <polygon points="130,26 36,170 224,170" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- Midpoints: D(130,170), E(177,98), F(83,98) -->
+  <polygon points="130,170 177,98 83,98" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <!-- Labels -->
+  <text x="130" y="19" text-anchor="middle" font-weight="bold">A</text>
+  <text x="26" y="176" text-anchor="middle" font-weight="bold">B</text>
+  <text x="234" y="176" text-anchor="middle" font-weight="bold">C</text>
+  <text x="130" y="185" text-anchor="middle" font-weight="bold">D</text>
+  <text x="188" y="99" font-weight="bold">E</text>
+  <text x="72" y="99" text-anchor="end" font-weight="bold">F</text>
+  <text x="130" y="206" text-anchor="middle" font-size="13" font-weight="bold">Figure 4</text>
+</svg>

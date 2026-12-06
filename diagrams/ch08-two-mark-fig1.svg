@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="260" height="215" fill="#ffffff"/>
+  <!-- Outer triangle PQR -->
+  <polygon points="130,24 32,174 228,174" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- Rays from O to P, Q, R -->
+  <line x1="130" y1="124" x2="130" y2="24" stroke="#111111" stroke-width="1.2"/>
+  <line x1="130" y1="124" x2="32" y2="174" stroke="#111111" stroke-width="1.2"/>
+  <line x1="130" y1="124" x2="228" y2="174" stroke="#111111" stroke-width="1.2"/>
+  <!-- Inner triangle ABC -->
+  <polygon points="130,68 75,152 185,152" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <!-- Labels -->
+  <text x="130" y="17" text-anchor="middle" font-weight="bold">P</text>
+  <text x="20" y="180" text-anchor="middle" font-weight="bold">Q</text>
+  <text x="240" y="180" text-anchor="middle" font-weight="bold">R</text>
+  <text x="139" y="121" font-weight="bold">O</text>
+  <text x="138" y="68" font-weight="bold">A</text>
+  <text x="72" y="167" text-anchor="middle" font-weight="bold">B</text>
+  <text x="188" y="167" text-anchor="middle" font-weight="bold">C</text>
+  <text x="130" y="202" text-anchor="middle" font-size="13" font-weight="bold">Figure 1</text>
+</svg>

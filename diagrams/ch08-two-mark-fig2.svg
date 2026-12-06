@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 215" width="260" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="260" height="215" fill="#ffffff"/>
+  <!-- A=(80,78.4), D=(187.4,83.1), B=(30,165), C=(230,165) -->
+  <!-- Intersection E of AC and BD:
+       AC: (80,78.4) to (230,165)
+       BD: (30,165) to (187.4,83.1)
+       Exact E = (130.9, 107.8) -->
+  <line x1="30" y1="165" x2="230" y2="165" stroke="#111111" stroke-width="1.6"/>
+  <line x1="30" y1="165" x2="80" y2="78.4" stroke="#111111" stroke-width="1.5"/>
+  <line x1="80" y1="78.4" x2="230" y2="165" stroke="#111111" stroke-width="1.5"/>
+  <line x1="30" y1="165" x2="187.4" y2="83.1" stroke="#111111" stroke-width="1.5"/>
+  <line x1="187.4" y1="83.1" x2="230" y2="165" stroke="#111111" stroke-width="1.5"/>
+  <!-- Right angle mark at A -->
+  <polyline points="74.5,87.9 84.0,93.4 89.5,83.9" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <!-- Right angle mark at D -->
+  <polyline points="177.6,88.2 182.7,98.0 192.5,92.9" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <!-- Labels -->
+  <text x="77" y="70" text-anchor="middle" font-weight="bold">A</text>
+  <text x="191" y="74" text-anchor="middle" font-weight="bold">D</text>
+  <text x="131" y="125" text-anchor="middle" font-weight="bold">E</text>
+  <text x="22" y="172" text-anchor="middle" font-weight="bold">B</text>
+  <text x="238" y="172" text-anchor="middle" font-weight="bold">C</text>
+  <text x="130" y="202" text-anchor="middle" font-size="13" font-weight="bold">Figure 2</text>
+</svg>
