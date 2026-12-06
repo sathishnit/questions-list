@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="240" height="220" fill="#ffffff"/>
+  <defs>
+    <pattern id="hatch11" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <!-- Quadrant OACBO: O(46,172), A(186,172), B(46,32), r=140, D(46,72) -->
+  <path d="M 46,72 L 46,32 A 140,140 0 0 1 186,172 L 46,72 Z" fill="url(#hatch11)" stroke="#111111" stroke-width="1.4"/>
+  <polyline points="46,72 46,172 186,172" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="37" y="177" text-anchor="end" font-weight="bold">O</text>
+  <text x="193" y="177" font-weight="bold">A</text>
+  <text x="37" y="34" text-anchor="end" font-weight="bold">B</text>
+  <text x="37" y="76" text-anchor="end" font-weight="bold">D</text>
+  <text x="152" y="76" font-weight="bold">C</text>
+  <text x="115" y="206" text-anchor="middle" font-size="13" font-weight="bold">Fig. 11</text>
+</svg>

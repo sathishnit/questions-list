@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 215" width="230" height="215" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="230" height="215" fill="#ffffff"/>
+  <defs>
+    <pattern id="hatch1" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <!-- Circle center (115, 95), r=72 -->
+  <!-- Diameter RQ: Q top-right (115+72*cos(65)=145.4, 95-72*sin(65)=29.7), R bottom-left (84.6, 160.3) -->
+  <!-- Point P on lower-right: angle -70 deg -> (115+72*cos(-70)=139.6, 95-72*sin(-70)=162.7) -->
+  <!-- Shaded region = right semicircle on RQ minus triangle PQR -->
+  <path d="M 145.4,29.7 A 72,72 0 0 1 84.6,160.3 L 139.6,162.7 Z" fill="url(#hatch1)"/>
+  <polygon points="145.4,29.7 84.6,160.3 139.6,162.7" fill="#ffffff"/>
+  <circle cx="115" cy="95" r="72" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <polygon points="145.4,29.7 84.6,160.3 139.6,162.7" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="115" cy="95" r="2.5" fill="#111111"/>
+  <text x="103" y="92" font-weight="bold">O</text>
+  <text x="150" y="23" font-weight="bold">Q</text>
+  <text x="73" y="175" font-weight="bold">R</text>
+  <text x="145" y="177" font-weight="bold">P</text>
+  <text x="115" y="203" text-anchor="middle" font-size="13" font-weight="bold">Fig. 1</text>
+</svg>

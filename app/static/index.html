@@ -223,6 +223,39 @@
       border-radius: 0 6px 6px 0;
     }
 
+    article.paper h3 {
+      margin: 18px 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    article.paper table {
+      border-collapse: collapse;
+      width: auto;
+      min-width: 60%;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    article.paper th,
+    article.paper td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    article.paper th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
     article.paper ol {
       margin: 0;
       padding-left: 24px;
@@ -319,7 +352,8 @@
       }
       article.paper h2,
       article.paper ol > li,
-      .diagram-wrap {
+      .diagram-wrap,
+      .table-wrap {
         break-inside: avoid;
       }
       article.paper h2 {
@@ -332,7 +366,7 @@
   <aside class="sidebar">
     <div class="brand">
       <h1>Mathematics Questions</h1>
-      <p>Chapters 1–8 • Markdown Viewer</p>
+      <p>Chapters 1–14 • Markdown Viewer</p>
     </div>
     <ul id="chapter-list" class="chapter-list"></ul>
   </aside>
@@ -396,6 +430,8 @@
         .replace(/\\in/g, "∈")
         .replace(/\\dots/g, "…")
         .replace(/\\circ/g, "°")
+        .replace(/\\sim/g, "∼")
+        .replace(/\\theta/g, "θ")
         .replace(/\\log/g, "log")
         .replace(/\\left|\\right/g, "");
     }
@@ -463,6 +499,40 @@
       return html;
     }
 
+    function isTableStart(lines, idx) {
+      if (idx + 1 >= lines.length) return false;
+      const cur = lines[idx].trim();
+      const nxt = lines[idx + 1].trim();
+      return cur.startsWith("|") && /^\|[\s:|-]+\|$/.test(nxt) && nxt.includes("-");
+    }
+
+    function splitTableRow(line) {
+      return line
+        .trim()
+        .replace(/^\|/, "")
+        .replace(/\|$/, "")
+        .split("|")
+        .map((c) => c.trim());
+    }
+
+    function parseTableBlock(lines, startIdx) {
+      const headers = splitTableRow(lines[startIdx]);
+      let idx = startIdx + 2;
+      const rows = [];
+      while (idx < lines.length && lines[idx].trim().startsWith("|")) {
+        rows.push(splitTableRow(lines[idx]));
+        idx++;
+      }
+      const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows
+        .map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join("")}</tr>`)
+        .join("")}</tbody>`;
+      return {
+        html: `<div class="table-wrap"><table>${thead}${tbody}</table></div>`,
+        nextIdx: idx,
+      };
+    }
+
     function markdownToHtml(md) {
       const lines = md.split(/\r?\n/);
       const out = [];
@@ -474,6 +544,13 @@
         const s = raw.trim();
         if (!s) {
           i++;
+          continue;
+        }
+
+        if (isTableStart(lines, i)) {
+          const tbl = parseTableBlock(lines, i);
+          out.push(tbl.html);
+          i = tbl.nextIdx;
           continue;
         }
 
@@ -518,6 +595,16 @@
                 break;
               }
               if (/^\d+\.\s+/.test(nxt) || nxt.startsWith("#")) break;
+              if (isTableStart(lines, i)) {
+                if (subItems.length) {
+                  parts.push(`<ul class="sublist">${subItems.join("")}</ul>`);
+                  subItems = [];
+                }
+                const tbl = parseTableBlock(lines, i);
+                parts.push(tbl.html);
+                i = tbl.nextIdx;
+                continue;
+              }
               if (/^\s*-\s+/.test(nxtRaw)) {
                 subItems.push(`<li>${formatLine(nxtRaw.replace(/^\s*-\s+/, ""))}</li>`);
                 i++;

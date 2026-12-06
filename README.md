@@ -1,12 +1,12 @@
 # Questions List
 
-A clean Markdown collection of Mathematics questionnaire chapters (Chapters 1–8) with vector SVG geometry diagrams, printed answers, and a local web viewer for browsing and printing chapter-wise.
+A clean Markdown collection of Mathematics questionnaire chapters (Chapters 1–14) with vector SVG geometry diagrams, printed answers, and a local web viewer for browsing and printing chapter-wise.
 
 ## Structure
 
 - [questions.md](./questions.md) — Index of all chapters and question counts.
 - [chapters/](./chapters/) — Clean chapter-wise Markdown files (watermarks, page headers, and footers removed).
-- [diagrams/](./diagrams/) — Vector SVG figures referenced by Chapter 8.
+- [diagrams/](./diagrams/) — Vector SVG figures referenced by Chapters 8 and 9.
 - [app/](./app/) — Local web viewer (`server.py` + `static/index.html`) with KaTeX math rendering, SVG diagrams, answer toggle, search filter, and print support.
 - [scripts/generate_pdfs.py](./scripts/generate_pdfs.py) — Optional script to export chapters to PDF via headless Chrome.
 

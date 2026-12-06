@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 225" width="260" height="225" font-family="Georgia, 'Times New Roman', serif" font-size="12">
+  <rect width="260" height="225" fill="#ffffff"/>
+  <defs>
+    <marker id="arr36" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <!-- Triangle ABC: A(128,28), B(58,170), C(198,170), incircle approx (128, 126.8), r=43.2 -->
+  <polygon points="128,28 58,170 198,170" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <circle cx="128" cy="126.8" r="43.2" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <!-- Tangency labels -->
+  <text x="128" y="20" text-anchor="middle" font-weight="bold">A</text>
+  <text x="48" y="175" text-anchor="end" font-weight="bold">B</text>
+  <text x="206" y="175" font-weight="bold">C</text>
+  <text x="85" y="108" text-anchor="end" font-weight="bold">Q</text>
+  <text x="171" y="108" font-weight="bold">R</text>
+  <text x="128" y="183" text-anchor="middle" font-weight="bold">P</text>
+  <!-- Dimension arrow AB = 18 cm -->
+  <line x1="112" y1="24" x2="42" y2="166" stroke="#111111" stroke-width="1" marker-start="url(#arr36)" marker-end="url(#arr36)"/>
+  <rect x="46" y="82" width="42" height="16" fill="#ffffff"/>
+  <text x="67" y="94" text-anchor="middle">18 cm</text>
+  <!-- Dimension arrow AC = x -->
+  <line x1="144" y1="24" x2="214" y2="166" stroke="#111111" stroke-width="1" marker-start="url(#arr36)" marker-end="url(#arr36)"/>
+  <rect x="176" y="82" width="16" height="16" fill="#ffffff"/>
+  <text x="184" y="94" text-anchor="middle" font-style="italic">x</text>
+  <!-- Bottom BP = 10 cm, PC = 6 cm -->
+  <line x1="58" y1="190" x2="126" y2="190" stroke="#111111" stroke-width="1" marker-start="url(#arr36)" marker-end="url(#arr36)"/>
+  <line x1="130" y1="190" x2="198" y2="190" stroke="#111111" stroke-width="1" marker-start="url(#arr36)" marker-end="url(#arr36)"/>
+  <text x="92" y="203" text-anchor="middle">10 cm</text>
+  <text x="164" y="203" text-anchor="middle">6 cm</text>
+  <text x="128" y="220" text-anchor="middle" font-size="13" font-weight="bold">Fig. 36</text>
+</svg>

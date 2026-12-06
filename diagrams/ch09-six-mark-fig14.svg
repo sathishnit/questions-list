@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="220" height="220" fill="#ffffff"/>
+  <defs>
+    <pattern id="hatch14" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <!-- Circle O(110,100), r=70 -->
+  <!-- Diameter AB: A at 135 deg -> (60.5, 50.5), B at -45 deg -> (159.5, 149.5) -->
+  <!-- C at -95 deg -> (103.9, 169.7); D at 15 deg -> (177.6, 81.9) -->
+  <circle cx="110" cy="100" r="70" fill="url(#hatch14)" stroke="#111111" stroke-width="1.6"/>
+  <polygon points="60.5,50.5 103.9,169.7 159.5,149.5 177.6,81.9" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <line x1="60.5" y1="50.5" x2="159.5" y2="149.5" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="110" cy="100" r="2.2" fill="#111111"/>
+  <text x="51" y="45" text-anchor="end" font-weight="bold">A</text>
+  <text x="167" y="159" font-weight="bold">B</text>
+  <text x="102" y="185" text-anchor="middle" font-weight="bold">C</text>
+  <text x="184" y="83" font-weight="bold">D</text>
+  <text x="105" y="114" font-weight="bold">O</text>
+  <text x="110" y="208" text-anchor="middle" font-size="13" font-weight="bold">Fig. 14</text>
+</svg>

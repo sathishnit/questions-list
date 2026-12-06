@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 225" width="260" height="225" font-family="Georgia, 'Times New Roman', serif" font-size="12">
+  <rect width="260" height="225" fill="#ffffff"/>
+  <defs>
+    <marker id="arr37" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+  <!-- Triangle CAB: C top (130,30), A bottom-left (55,168), B bottom-right (205,168) -->
+  <polygon points="130,30 55,168 205,168" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- Incircle center (130, 124.2), r=43.8 -->
+  <circle cx="130" cy="124.2" r="43.8" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <!-- Vertex & contact labels -->
+  <text x="130" y="21" text-anchor="middle" font-weight="bold">C</text>
+  <text x="45" y="174" text-anchor="end" font-weight="bold">A</text>
+  <text x="214" y="174" font-weight="bold">B</text>
+  <text x="130" y="182" text-anchor="middle" font-weight="bold">D</text>
+  <text x="86" y="106" text-anchor="end" font-weight="bold">F</text>
+  <text x="174" y="106" font-weight="bold">E</text>
+  <!-- Dimension arrows -->
+  <line x1="113" y1="26" x2="39" y2="162" stroke="#111111" stroke-width="1" marker-start="url(#arr37)" marker-end="url(#arr37)"/>
+  <rect x="40" y="76" width="42" height="16" fill="#ffffff"/>
+  <text x="61" y="88" text-anchor="middle">10 cm</text>
+  <line x1="147" y1="26" x2="221" y2="162" stroke="#111111" stroke-width="1" marker-start="url(#arr37)" marker-end="url(#arr37)"/>
+  <rect x="178" y="76" width="38" height="16" fill="#ffffff"/>
+  <text x="197" y="88" text-anchor="middle">8 cm</text>
+  <line x1="55" y1="192" x2="205" y2="192" stroke="#111111" stroke-width="1" marker-start="url(#arr37)" marker-end="url(#arr37)"/>
+  <rect x="110" y="184" width="40" height="15" fill="#ffffff"/>
+  <text x="130" y="196" text-anchor="middle">12 cm</text>
+  <text x="130" y="218" text-anchor="middle" font-size="13" font-weight="bold">Fig. 37</text>
+</svg>

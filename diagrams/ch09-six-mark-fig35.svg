@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="240" height="220" fill="#ffffff"/>
+  <!-- Circle center O(104, 118), r=54; D=(50,172) bottom-left, angle D=90 deg -->
+  <!-- Tangent along DC: x=50 (vertical); along DA: y=172 (horizontal) -->
+  <!-- C=(50, 72) -> BC tangent from C(50,72) touches circle; A=(146,172) -> AB tangent meets BC at B -->
+  <circle cx="104" cy="118" r="54" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <!-- Quadrilateral D(50,172), A(152,172), B(180,26), C(50,72) approx tangent quad -->
+  <!-- Exact right-angled quad around circle O(104,118), r=54:
+       R(50,118), S(104,172), D(50,172)
+       Let A=(158, 172) -> tangent angle at A: dist OS=54, SA=54 -> P=(158,118) if vertical, or tilt slightly:
+       Let A=(146,172): SA=42 -> angle 2*atan(54/42)=104.25 deg from bottom -> P=(156.3, 104.7), line AB through (146,172) & (156.3,104.7)
+       Let C=(50,78): CR=40 -> angle 2*atan(54/40)=106.9 deg from left -> Q=(91.3, 65.5), line CB through (50,78) & (91.3,65.5)
+       Intersection B of AB and CB = (169.3, 41.9) -->
+  <polygon points="50,172 146,172 169.3,41.9 50,78" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <!-- Right angle mark at D -->
+  <polyline points="50,160 62,160 62,172" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="104" cy="118" r="2.2" fill="#111111"/>
+  <text x="111" y="114" font-weight="bold">O</text>
+  <text x="41" y="177" text-anchor="end" font-weight="bold">D</text>
+  <text x="104" y="186" text-anchor="middle" font-weight="bold">S</text>
+  <text x="152" y="181" font-weight="bold">A</text>
+  <text x="163" y="110" font-weight="bold">P</text>
+  <text x="175" y="38" font-weight="bold">B</text>
+  <text x="86" y="59" font-weight="bold">Q</text>
+  <text x="41" y="79" text-anchor="end" font-weight="bold">C</text>
+  <text x="41" y="122" text-anchor="end" font-weight="bold">R</text>
+  <text x="115" y="210" text-anchor="middle" font-size="13" font-weight="bold">Fig. 35</text>
+</svg>

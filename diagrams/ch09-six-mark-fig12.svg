@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" font-family="Georgia, 'Times New Roman', serif" font-size="13">
+  <rect width="240" height="220" fill="#ffffff"/>
+  <defs>
+    <pattern id="hatch12" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <!-- Big circle O(120, 104), R=70; C(120,34), D(120,174), B(50,104), A(190,104) -->
+  <!-- Shaded small circle on OB: center (85, 104), r=35 -->
+  <circle cx="85" cy="104" r="35" fill="url(#hatch12)" stroke="#111111" stroke-width="1.4"/>
+  <!-- Shaded segment AC -->
+  <path d="M 120,34 A 70,70 0 0 1 190,104 Z" fill="url(#hatch12)" stroke="#111111" stroke-width="1.4"/>
+  <!-- Shaded segment AD -->
+  <path d="M 190,104 A 70,70 0 0 1 120,174 Z" fill="url(#hatch12)" stroke="#111111" stroke-width="1.4"/>
+  <!-- Outer circle & diameters -->
+  <circle cx="120" cy="104" r="70" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <line x1="50" y1="104" x2="190" y2="104" stroke="#111111" stroke-width="1.3"/>
+  <line x1="120" y1="34" x2="120" y2="174" stroke="#111111" stroke-width="1.3"/>
+  <circle cx="120" cy="104" r="2.2" fill="#111111"/>
+  <text x="120" y="25" text-anchor="middle" font-weight="bold">C</text>
+  <text x="120" y="189" text-anchor="middle" font-weight="bold">D</text>
+  <text x="38" y="108" text-anchor="middle" font-weight="bold">B</text>
+  <text x="200" y="108" font-weight="bold">A</text>
+  <text x="125" y="117" font-weight="bold">O</text>
+  <text x="120" y="210" text-anchor="middle" font-size="13" font-weight="bold">Fig. 12</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" width="240" height="230" font-family="Georgia, 'Times New Roman', serif" font-size="12">
+  <rect width="240" height="230" fill="#ffffff"/>
+  <defs>
+    <pattern id="hatch15" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <!-- Square ABCD: A(50,34), D(186,34), C(186,170), B(50,170), side = 136 -->
+  <!-- Shaded lens between arc BED (center C(186,170), r=136) and arc BFD (center A(50,34), r=136) -->
+  <path d="M 50,170 A 136,136 0 0 1 186,34 A 136,136 0 0 1 50,170 Z" fill="url(#hatch15)" stroke="#111111" stroke-width="1.4"/>
+  <rect x="50" y="34" width="136" height="136" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <line x1="50" y1="170" x2="186" y2="34" stroke="#111111" stroke-width="1.3"/>
+  <!-- Right angle markers at A and C -->
+  <polyline points="50,46 62,46 62,34" fill="none" stroke="#111111" stroke-width="1.1"/>
+  <polyline points="174,170 174,158 186,158" fill="none" stroke="#111111" stroke-width="1.1"/>
+  <!-- Labels -->
+  <text x="41" y="37" text-anchor="end" font-weight="bold">A</text>
+  <text x="193" y="37" font-weight="bold">D</text>
+  <text x="193" y="176" font-weight="bold">C</text>
+  <text x="41" y="176" text-anchor="end" font-weight="bold">B</text>
+  <text x="90" y="88" font-weight="bold">E</text>
+  <text x="148" y="122" font-weight="bold">F</text>
+  <!-- Side labels -->
+  <text x="118" y="26" text-anchor="middle">8 cm</text>
+  <text x="118" y="186" text-anchor="middle">8 cm</text>
+  <text x="42" y="106" text-anchor="end">8 cm</text>
+  <text x="194" y="106">8 cm</text>
+  <text x="118" y="216" text-anchor="middle" font-size="13" font-weight="bold">Fig. 15</text>
+</svg>
