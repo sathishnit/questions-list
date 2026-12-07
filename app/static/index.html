@@ -161,7 +161,7 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       font-size: 13px;
-      width: 210px;
+      width: 175px;
       outline: none;
     }
 
@@ -309,6 +309,28 @@
       display: none !important;
     }
 
+    .chapter-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .chapter-footer .footer-label {
+      font-weight: 600;
+    }
+
+    .chapter-footer .footer-name {
+      color: var(--text);
+      font-weight: 600;
+      min-width: 160px;
+    }
+
     .empty-state {
       color: var(--muted);
       padding: 24px 0;
@@ -353,7 +375,8 @@
       article.paper h2,
       article.paper ol > li,
       .diagram-wrap,
-      .table-wrap {
+      .table-wrap,
+      .chapter-footer {
         break-inside: avoid;
       }
       article.paper h2 {
@@ -378,9 +401,11 @@
       </div>
       <div class="toolbar-actions">
         <input id="search-box" class="search-input" type="search" placeholder="Filter questions in chapter…" />
+        <input id="teacher-name" class="search-input" type="text" placeholder="Teacher name (footer)…" />
         <button id="toggle-ans-btn" class="btn" type="button">Hide Answers</button>
         <button id="prev-btn" class="btn" type="button">← Prev</button>
         <button id="next-btn" class="btn" type="button">Next →</button>
+        <button id="download-md-btn" class="btn" type="button">Download .md</button>
         <button id="print-btn" class="btn btn-primary" type="button">Print Chapter</button>
       </div>
     </header>
@@ -395,6 +420,9 @@
       chapters: [],
       activeIndex: 0,
       hideAnswers: false,
+      currentMarkdown: "",
+      currentSlug: "",
+      teacherName: "",
     };
 
     function escapeHtml(str) {
@@ -554,6 +582,12 @@
           continue;
         }
 
+        if (s === "---" || s === "***") {
+          out.push("<hr />");
+          i++;
+          continue;
+        }
+
         if (s.startsWith("# ")) {
           out.push(`<h1>${renderInline(s.slice(2).trim())}</h1>`);
           i++;
@@ -683,6 +717,42 @@
       });
     }
 
+    function getFooterTeacherText() {
+      const name = state.teacherName.trim();
+      return name || "______________________________";
+    }
+
+    function renderChapterFooterHtml() {
+      return `
+        <footer class="chapter-footer" id="chapter-footer">
+          <span class="footer-label">Prepared by:</span>
+          <span class="footer-name" id="footer-teacher-name">${escapeHtml(getFooterTeacherText())}</span>
+        </footer>
+      `;
+    }
+
+    function updateTeacherFooter() {
+      const el = document.getElementById("footer-teacher-name");
+      if (el) {
+        el.textContent = getFooterTeacherText();
+      }
+    }
+
+    function downloadChapterMarkdown() {
+      if (!state.currentMarkdown || !state.currentSlug) return;
+      const base = state.currentMarkdown.trimEnd();
+      const footer = `\n\n---\n\n**Prepared by:** ${getFooterTeacherText()}\n`;
+      const blob = new Blob([base + footer], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.currentSlug}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
     async function loadChapter(idx) {
       if (idx < 0 || idx >= state.chapters.length) return;
       state.activeIndex = idx;
@@ -696,7 +766,9 @@
 
       const res = await fetch(`/api/chapters/${encodeURIComponent(ch.slug)}`);
       const data = await res.json();
-      document.getElementById("paper").innerHTML = markdownToHtml(data.markdown);
+      state.currentMarkdown = data.markdown || "";
+      state.currentSlug = ch.slug;
+      document.getElementById("paper").innerHTML = markdownToHtml(state.currentMarkdown) + renderChapterFooterHtml();
       document.title = `${data.title} — Questions List`;
       applyFilter();
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -713,6 +785,16 @@
         state.chapters.findIndex((c) => c.slug === hashSlug)
       );
 
+      const savedTeacher = localStorage.getItem("questionsListTeacherName") || "";
+      state.teacherName = savedTeacher;
+      const teacherInput = document.getElementById("teacher-name");
+      teacherInput.value = savedTeacher;
+      teacherInput.addEventListener("input", (e) => {
+        state.teacherName = e.target.value;
+        localStorage.setItem("questionsListTeacherName", state.teacherName);
+        updateTeacherFooter();
+      });
+
       document.getElementById("search-box").addEventListener("input", applyFilter);
       document.getElementById("toggle-ans-btn").addEventListener("click", (e) => {
         state.hideAnswers = !state.hideAnswers;
@@ -721,6 +803,7 @@
       });
       document.getElementById("prev-btn").addEventListener("click", () => loadChapter(state.activeIndex - 1));
       document.getElementById("next-btn").addEventListener("click", () => loadChapter(state.activeIndex + 1));
+      document.getElementById("download-md-btn").addEventListener("click", downloadChapterMarkdown);
       document.getElementById("print-btn").addEventListener("click", () => window.print());
 
       if (state.chapters.length) {
